@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription | Gestion</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #eff5f6;
+            color: #183349;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main {
+            width: min(100%, 640px);
+            padding: clamp(24px, 6vw, 40px);
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px #18334912;
+        }
+        h1 { margin: 0 0 24px; font-size: 1.8rem; }
+        label { display: block; font-weight: 600; }
+        input, button {
+            width: 100%;
+            padding: 12px 14px;
+            font: inherit;
+            border-radius: 8px;
+        }
+        input { margin: 6px 0 20px; border: 1px solid #96aab6; }
+        button {
+            margin-top: 6px;
+            border: 0;
+            background: #076b60;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #05554c; }
+        :focus-visible { outline: 3px solid #197cbe; outline-offset: 3px; }
+        fieldset { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+        legend { padding: 0; margin-bottom: 12px; font-weight: 700; color: #076b60; }
+        .ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        @media (max-width: 540px) {
+            .ligne { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Inscription</h1>
+        <form method="post" action="../backend/inscription.php">
+            <input type="hidden" name="jeton" id="jeton">
+            <fieldset>
+                <legend>Élève</legend>
+                <div class="ligne">
+                    <div>
+                        <label for="nom_eleve">Nom de l’élève</label>
+                        <input type="text" id="nom_eleve" name="nom_eleve" autocomplete="section-eleve family-name" required>
+                    </div>
+                    <div>
+                        <label for="prenom_eleve">Prénom de l’élève</label>
+                        <input type="text" id="prenom_eleve" name="prenom_eleve" autocomplete="section-eleve given-name" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="cni">CNI</label>
+                    <input type="text" id="cni" name="cni" autocomplete="off" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Responsable</legend>
+                <div class="ligne">
+                    <div>
+                        <label for="nom_responsable">Nom du responsable</label>
+                        <input type="text" id="nom_responsable" name="nom_responsable" autocomplete="section-responsable family-name" required>
+                    </div>
+                    <div>
+                        <label for="prenom_responsable">Prénom du responsable</label>
+                        <input type="text" id="prenom_responsable" name="prenom_responsable" autocomplete="section-responsable given-name" required>
+                    </div>
+                </div>
+                <div>
+                    <label for="telephone">Numéro de téléphone</label>
+                    <input type="text" id="telephone" name="telephone" inputmode="tel" autocomplete="section-responsable tel" required>
+                </div>
+            </fieldset>
+
+            <label for="mot_de_passe">Mot de passe (6 caractères minimum)</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" minlength="6" maxlength="72" autocomplete="new-password" required>
+            <p>Votre identifiant sera créé à l’inscription.</p>
+            <button type="submit">S’inscrire</button>
+        </form>
+        <p>Déjà inscrit ? <a href="connexion.html">Se connecter</a></p>
+    </main>
+    <script>
+        fetch('../backend/connexion.php', {cache: 'no-store'})
+            .then(reponse => reponse.json())
+            .then(data => { document.getElementById('jeton').value = data.jeton; })
+            .catch(() => { /* Le serveur vérifie aussi l’origine du formulaire. */ });
+    </script>
+</body>
+</html>

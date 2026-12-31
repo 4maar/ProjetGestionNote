@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion | Gestion</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background: #eff5f6;
+            color: #183349;
+            font: 1rem/1.5 system-ui, sans-serif;
+        }
+        main {
+            width: min(100%, 410px);
+            padding: clamp(24px, 6vw, 40px);
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px #18334912;
+        }
+        h1 { margin: 0 0 24px; font-size: 1.8rem; }
+        label { display: block; font-weight: 600; }
+        input, button {
+            width: 100%;
+            padding: 12px 14px;
+            font: inherit;
+            border-radius: 8px;
+        }
+        input { margin: 6px 0 20px; border: 1px solid #96aab6; }
+        button {
+            margin-top: 6px;
+            border: 0;
+            background: #076b60;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #05554c; }
+        dialog { width: min(90%, 410px); padding: 30px; border: none; border-radius: 18px; color: #183349; text-align: center; }
+        dialog::backdrop { background: #102d41a6; }
+        dialog h2 { margin: 0; color: #076b60; }
+        dialog strong { display: block; margin: 12px 0; background: #eff5f6; padding: 14px; border-radius: 10px; font-size: 1.2rem; }
+        :focus-visible { outline: 3px solid #197cbe; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Connexion</h1>
+        <p id="message" role="status" hidden></p>
+        <form method="post" action="../backend/connexion.php">
+            <input type="hidden" name="jeton" id="jeton">
+            <label for="identifiant">Identifiant</label>
+            <input type="text" id="identifiant" name="identifiant" autocomplete="username" required>
+
+            <label for="mot_de_passe">Mot de passe</label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" autocomplete="current-password" required>
+
+            <button type="submit">Se connecter</button>
+        </form>
+        <p>Pas encore de compte ? <a href="inscription.html">S’inscrire</a></p>
+    </main>
+    <dialog id="confirmation" aria-labelledby="titre-confirmation">
+        <h2 id="titre-confirmation">Inscription réussie</h2>
+        <p>Vos données ont bien été enregistrées.</p>
+        <p>Conservez votre identifiant pour vos prochaines connexions.</p>
+        <strong id="nouvel-identifiant"></strong>
+        <form method="dialog"><button>Continuer vers la connexion</button></form>
+    </dialog>
+    <script>
+        const etat = new URLSearchParams(location.search).get('etat');
+        const message = document.getElementById('message');
+        async function preparerConnexion() {
+            const bouton = document.querySelector('button');
+            bouton.disabled = true;
+            try {
+                const reponse = await fetch('../backend/connexion.php', {cache: 'no-store'});
+                const {premiereConnexion, identifiant, jeton} = await reponse.json();
+                document.getElementById('jeton').value = jeton;
+                if (identifiant && etat === 'inscrit') {
+                    document.getElementById('identifiant').value = identifiant;
+                    document.getElementById('nouvel-identifiant').textContent = identifiant;
+                    const confirmation = document.getElementById('confirmation');
+                    confirmation.addEventListener('close', () => document.getElementById('mot_de_passe').focus());
+                    confirmation.showModal();
+                } else if (premiereConnexion) {
+                    const champ = document.createElement('input');
+                    champ.type = 'hidden';
+                    champ.name = 'premiere_connexion';
+                    champ.value = '1';
+                    document.querySelector('form').append(champ);
+                    document.getElementById('identifiant').maxLength = 100;
+                    const mdp = document.getElementById('mot_de_passe');
+                    mdp.autocomplete = 'new-password';
+                    mdp.minLength = 6;
+                    bouton.textContent = 'Créer mes accès et me connecter';
+                    message.textContent = etat === 'utilise'
+                        ? 'Identifiant déjà utilisé. Choisissez-en un autre.'
+                        : 'Inscription enregistrée. Choisissez votre identifiant et un mot de passe de 6 caractères minimum pour vous connecter.';
+                    if (etat === 'invalide') message.textContent = 'Vérifiez votre identifiant et votre mot de passe (6 caractères minimum, 72 octets maximum).';
+                } else if (etat === 'erreur') {
+                    message.textContent = 'Identifiant ou mot de passe incorrect.';
+                    if (identifiant) document.getElementById('identifiant').value = identifiant;
+                } else if (etat === 'expire' || etat === 'inscrit') {
+                    message.textContent = 'La session de première connexion a expiré.';
+                }
+                bouton.disabled = false;
+            } catch {
+                message.textContent = 'Vérifiez Apache dans XAMPP et actualisez la page.';
+            }
+            message.hidden = !message.textContent;
+            if (etat) history.replaceState(null, '', location.pathname);
+        }
+        preparerConnexion();
+    </script>
+</body>
+</html>

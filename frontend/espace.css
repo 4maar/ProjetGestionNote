@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #eff5f6; color: #183349; font: 1rem/1.5 system-ui, sans-serif; }
+header { background: white; border-bottom: 1px solid #dbe6e7; }
+nav, main { width: min(92%, 900px); margin: auto; }
+nav { display: flex; align-items: center; gap: 14px; padding: 16px 0; flex-wrap: wrap; }
+nav strong { margin-right: auto; font-size: 1.2rem; }
+a { color: #076b60; font-weight: 600; }
+nav a { text-decoration: none; padding: 8px; }
+nav a[aria-current], nav a:hover { background: #e4f4ef; border-radius: 8px; }
+button { background: #076b60; color: white; border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer; font: inherit; }
+main { margin: 42px auto; overflow-wrap: anywhere; }
+h1 { margin: 0; font-size: 1.8rem; }
+h2 { font-size: 1.1rem; margin: 0; color: #076b60; }
+section { background: white; border-radius: 18px; padding: 26px; box-shadow: 0 12px 40px #1833490c; }
+.fiches { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); gap: 20px; margin-top: 24px; }
+.suivi-profil { margin-top: 20px; }
+.suivi-profil dl { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 0 72px; }
+dl { margin: 0; }
+dt { margin-top: 18px; color: #526779; font-size: .9rem; }
+dd { margin: 2px 0 0; font-weight: 600; }
+footer { margin-top: auto; color: #526779; text-align: center; padding: 24px; }
+@media (max-width: 600px) { nav strong { width: 100%; } nav { gap: 6px; font-size: .9rem; } }
+.dossier select { display:block; width:100%; padding:12px; margin:8px 0 20px; background:white; border:1px solid #96aab6; border-radius:8px; font:inherit; color:inherit; }
+.dossier fieldset { border:0; padding:0; margin:0; min-width:0; }
+.dossier legend { font-weight:700; padding:0; }
+.matiere { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:10px; padding:14px; border:1px solid #cbdcde; border-radius:10px; cursor:pointer; }
+.matiere span { flex:1 1 200px; }
+.matiere small { color:#526779; }
+.matiere input { width:20px; height:20px; accent-color:#076b60; }
+.matiere:has(:checked) { background:#e4f4ef; border-color:#076b60; color:#07554c; }
+.matiere:has(:disabled), .dossier button:disabled { opacity:.58; cursor:not-allowed; }
+.dossier .alerte { color:#922f20; background:#fff1eb; }
+.dossier .alerte { padding:12px; border-radius:8px; }
+#confirmation-dossier { width:min(90%,400px); padding:32px; border:0; border-radius:18px; text-align:center; color:#183349; }
+#confirmation-dossier::backdrop { background:#102d41a6; }
+#confirmation-dossier button { min-width:110px; }
+.acces-dossiers section { display:flex; flex-direction:column; align-items:flex-start; }
+.acces-dossiers a { margin-top:auto; padding:12px 18px; background:#076b60; color:white; border-radius:8px; text-decoration:none; }
+.acces-dossiers a:hover, .actions button:hover { background:#05554c; }
+.acces-dossiers p { margin-bottom:24px; }
+.recu { padding:clamp(20px,5vw,44px); }
+.recu .suivi, .recu .actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+.recu .suivi { justify-content:space-between; padding:18px 0; border-bottom:1px solid #cbdcde; }
+.recu .suivi span { background:#e4f4ef; color:#07554c; border-radius:8px; padding:6px 12px; }
+.identites { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:24px; margin:24px 0; padding-bottom:24px; border-bottom:1px solid #cbdcde; }
+.recu ol { padding-left:24px; }
+.recu li { padding:5px; }
+.recu .actions { margin-top:30px; }
+@media print {
+    @page { size:A4 portrait; margin:18mm; }
+    body:has(.consultation) { display:block; background:white; color:black; min-height:0; }
+    body:has(.consultation) header, body:has(.consultation) footer, .recu .actions { display:none; }
+    .consultation { width:100%; margin:0; }
+    .recu { box-shadow:none; padding:0; break-inside:avoid; }
+    .recu h2, .recu dt, .recu .suivi span { color:black; }
+    .identites { grid-template-columns:1fr 1fr; }
+}
